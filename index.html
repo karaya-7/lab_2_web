@@ -5,22 +5,44 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Резюме Іванчука Романа — Junior Frontend Developer">
     <title>Роман Іванчук — CV</title>
-    
-    <!-- 1. ЗОВНІШНІЙ CSS (Підключення файлу styles.css) -->
+
     <link rel="stylesheet" href="styles.css">
 
-    <!-- 2. ВНУТРІШНІЙ CSS (Internal) -->
     <style>
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             line-height: 1.6;
         }
+        
+        /* Трохи стилів для модального вікна та кнопки */
+        #contact-modal {
+            display: none; 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            background: rgba(0,0,0,0.5); 
+            justify-content: center; 
+            align-items: center; 
+            z-index: 1000;
+        }
+        #theme-toggle {
+            position: fixed; 
+            bottom: 20px; 
+            right: 20px; 
+            padding: 10px 15px; 
+            border-radius: 50%; 
+            cursor: pointer; 
+            z-index: 1001;
+            font-size: 20px;
+            border: 1px solid #ccc;
+            background: white;
+        }
     </style>
 </head>
 <body>
 
-    <!-- ================= HEADER ================= -->
-    <!-- 3. ВБУДОВАНИЙ CSS (Inline) -->
     <header style="background-color: #eef2f5; padding: 20px; border-radius: 8px; text-align: center; margin-bottom: 20px;">
         <h1>Іванчук Роман</h1>
         <p><strong>Junior Frontend Developer</strong></p>
@@ -31,12 +53,8 @@
         </p>
     </header>
 
-    <!-- ================= MAIN ================= -->
-    <!-- Додано ID для застосування Flexbox у CSS -->
     <main id="main-content">
 
-        <!-- Про мене -->
-        <!-- Додано клас cv-section для стилізації карток -->
         <section class="cv-section">
             <h2>Про мене</h2>
             <p>
@@ -46,7 +64,6 @@
             </p>
         </section>
 
-        <!-- Навички -->
         <section class="cv-section">
             <h2>Навички</h2>
             <ul>
@@ -59,10 +76,8 @@
             </ul>
         </section>
 
-        <!-- Досвід -->
         <section class="cv-section">
             <h2>Досвід та проєкти</h2>
-
             <article>
                 <h3>Pet-проєкти на GitHub</h3>
                 <p><em>2024 — дотепер</em></p>
@@ -76,7 +91,6 @@
             </article>
         </section>
 
-        <!-- Освіта -->
         <section class="cv-section">
             <h2>Освіта</h2>
             <article>
@@ -86,7 +100,6 @@
             </article>
         </section>
 
-        <!-- Мови -->
         <section class="cv-section">
             <h2>Мови</h2>
             <ul>
@@ -97,7 +110,6 @@
 
     </main>
 
-    <!-- ================= FOOTER ================= -->
     <footer style="text-align: center; margin-top: 30px; color: #666; padding-bottom: 20px;">
         <p>
             &copy; 2026 Роман Іванчук ·
@@ -105,5 +117,25 @@
         </p>
     </footer>
 
+    <!-- МОДАЛЬНЕ ВІКНО (ФОРМА) -->
+    <div id="contact-modal">
+        <div style="background: white; padding: 20px; border-radius: 8px; width: 90%; max-width: 400px;">
+            <h2>Зворотний зв'язок</h2>
+            <form action="https://formspree.io/f/mbgyjdne" method="POST">
+                <p><input type="text" name="name" placeholder="Ваше ім'я" required style="width: 100%; margin-bottom: 10px; padding: 8px;"></p>
+                <p><input type="email" name="email" placeholder="Ваш Email" required style="width: 100%; margin-bottom: 10px; padding: 8px;"></p>
+                <p><input type="tel" name="phone" placeholder="Номер телефону" style="width: 100%; margin-bottom: 10px; padding: 8px;"></p>
+                <p><textarea name="message" placeholder="Повідомлення" required style="width: 100%; margin-bottom: 10px; padding: 8px; height: 80px;"></textarea></p>
+                <button type="submit" style="background: #0056b3; color: white; padding: 10px 15px; border: none; border-radius: 5px; cursor: pointer;">Надіслати</button>
+                <button type="button" id="close-modal" style="background: #ccc; color: black; padding: 10px 15px; border: none; border-radius: 5px; cursor: pointer; margin-left: 10px;">Закрити</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- КНОПКА ДЛЯ ТЕМИ -->
+    <button id="theme-toggle" title="Змінити тему">🌓</button>
+
+    <!-- ПІДКЛЮЧЕННЯ СКРИПТА -->
+    <script src="script.js"></script>
 </body>
 </html>
